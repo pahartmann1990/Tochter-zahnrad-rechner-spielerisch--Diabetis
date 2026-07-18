@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapierFalt-Studio – Prototyp</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="logo">🎴 PapierFalt-Studio <span class="ver">Prototyp</span></div>
+  <div class="topbtns">
+    <button id="btn-neu" title="Neues Projekt">🗋 Neu</button>
+    <button id="btn-laden" title="Projekt öffnen (.pfs)">📂 Öffnen</button>
+    <button id="btn-speichern" title="Projekt speichern (.pfs)">💾 Speichern</button>
+    <span class="sep"></span>
+    <button id="btn-svg" title="Schnittmuster als SVG exportieren">⬇ SVG</button>
+    <button id="btn-drucken" title="Schnittmuster in Originalgröße drucken">🖨 Drucken</button>
+  </div>
+</header>
+
+<main id="layout">
+  <!-- linke Spalte: Vorlagen + Anleitung (scrollt unabhängig, siehe Konzept 4.4) -->
+  <aside id="left" class="panel">
+    <h2>Vorlagen</h2>
+    <div id="template-list"></div>
+    <h2>Klebe- &amp; Faltanleitung</h2>
+    <ol id="anleitung"></ol>
+    <h2>Legende</h2>
+    <ul class="legende">
+      <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#111" stroke-width="1.6"/></svg> Schnittlinie</li>
+      <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#d33" stroke-width="1.6" stroke-dasharray="7 3 1.5 3"/></svg> Bergfalte (nach vorne)</li>
+      <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#26c" stroke-width="1.6" stroke-dasharray="5 4"/></svg> Talfalte (nach hinten)</li>
+      <li><svg width="42" height="8"><line x1="0" y1="4" x2="42" y2="4" stroke="#999" stroke-width="1.6" stroke-dasharray="1.5 3"/></svg> Rille / Hilfslinie</li>
+      <li><svg width="42" height="10"><rect x="0" y="0" width="42" height="10" fill="#e8e0c8" stroke="#b7a86f" stroke-width="1"/></svg> Klebelasche</li>
+    </ul>
+  </aside>
+
+  <!-- Mitte: 2D-Schnittmuster + 3D-Vorschau + Öffnungs-Regler -->
+  <section id="center">
+    <div id="views">
+      <div id="view2d" class="viewbox">
+        <div class="viewtitle">2D-Schnittmuster <span class="hint">(Mausrad = Zoom · Ziehen = Verschieben)</span></div>
+        <div id="svgwrap"></div>
+      </div>
+      <div id="view3d" class="viewbox">
+        <div class="viewtitle">3D-Faltvorschau <span class="hint">(Ziehen = Drehen)</span></div>
+        <div id="three-container">
+          <div id="three-fallback" hidden>
+            ⚠️ 3D-Vorschau nicht verfügbar (Three.js konnte nicht geladen werden –
+            Internetverbindung prüfen). Das 2D-Schnittmuster funktioniert weiterhin.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="foldbar">
+      <button id="btn-zu">Geschlossen</button>
+      <input type="range" id="slider-t" min="0" max="100" value="75">
+      <span id="t-anzeige">75&nbsp;%</span>
+      <button id="btn-auf">Offen</button>
+      <button id="btn-play" title="Falt-Animation abspielen">▶</button>
+    </div>
+    <div id="statusbar"></div>
+  </section>
+
+  <!-- rechte Spalte: Parameter, Material, Werkzeuge, Bild (scrollt unabhängig) -->
+  <aside id="right" class="panel">
+    <h2>Parameter</h2>
+    <div id="param-panel"></div>
+    <h2>Material</h2>
+    <div class="feld">
+      <label>Papierstärke (mm)
+        <input type="number" id="mat-staerke" min="0.05" max="3" step="0.05" value="0.3">
+      </label>
+      <label>Grammatur (g/m²)
+        <input type="number" id="mat-gramm" min="60" max="600" step="10" value="220">
+      </label>
+    </div>
+    <h2>Eigene Linien</h2>
+    <div id="tool-panel">
+      <button class="toolbtn" data-tool="select">🖱 Auswahl</button>
+      <button class="toolbtn" data-tool="cut">✂ Schnitt</button>
+      <button class="toolbtn" data-tool="mountain">🔺 Berg</button>
+      <button class="toolbtn" data-tool="valley">🔻 Tal</button>
+      <button id="btn-linien-leeren" title="Alle eigenen Linien löschen">🧹 Leeren</button>
+      <p class="hint">Linien-Werkzeug wählen, dann 2 Punkte auf dem Muster anklicken.
+      <kbd>Esc</kbd> bricht ab.</p>
+    </div>
+    <h2>Bild</h2>
+    <div id="bild-panel">
+      <input type="file" id="bild-input" accept="image/png,image/jpeg,image/webp">
+      <div id="bild-eigenschaften" hidden>
+        <label>Breite (mm) <input type="range" id="bild-breite" min="10" max="200" value="60">
+        <span id="bild-breite-wert">60</span></label>
+        <button id="btn-bild-loeschen">🗑 Bild löschen</button>
+      </div>
+      <p class="hint">Bild anklicken zum Auswählen, ziehen zum Verschieben.
+      Es wird mitgedruckt und mitgespeichert.</p>
+    </div>
+  </aside>
+</main>
+
+<!-- Druckbereich: nur beim Drucken sichtbar, in echten Millimetern -->
+<div id="print-area"></div>
+
+<input type="file" id="pfs-input" accept=".pfs,.json,application/json" hidden>
+
+<!-- klassische Skripte (kein type=module), damit die App auch per
+     Doppelklick über file:// startet – ES-Module wären dort blockiert.
+     Three.js liegt lokal in vendor/ → die App läuft komplett offline. -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/fold3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
