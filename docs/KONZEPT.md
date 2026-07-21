@@ -98,6 +98,31 @@ denselben Export benutzen:
   Papiermodell wie bei kaufbaren Bausätzen; das Programm erzeugt den Rahmen passend zur
   Umriss-Geometrie.
 
+### M1b – Mechanik-Bausteine („Clips") & inverse Konstruktion
+- **Mechanik-Bausteine**: fertige, anklippbare Papiermechaniken, die man auf die Karte
+  setzt wie Werkzeuge – z. B. „V-Faltung hier, öffnet nach rechts mit 45°",
+  „Drehscheibe 10 mm vom Rand", „Hebel, der Element X anhebt". Jeder Baustein erzeugt
+  **automatisch seine Hilfs- und Faltlinien** an der gewählten Position; die Parameter
+  (Winkel, Abstand vom Rand, Öffnungsrichtung) bleiben danach editierbar, und die
+  3D-Vorschau zeigt sofort die Bewegung beim Auf-/Zuklappen.
+- **Inverse Konstruktion (Königsdisziplin, späte Phase)**: der Nutzer wählt ein
+  Ziel-3D-Objekt (z. B. „Haus"), das beim Aufklappen der Karte erscheinen soll –
+  das Programm **berechnet selbstständig** die nötigen Faltlinien, Verbindungen und
+  Klebestellen, unter der harten Bedingung: *zugeklappt muss alles flach sein*
+  (Flachlegbarkeits-Prüfung). Start mit einer Bibliothek bekannter Lösungen
+  (Origamic-Architecture-Haus, Box-Türme, Treppen), später generisch.
+- **Ineinandergreifende Verschlüsse**: 2D-Teile, die sich gegenseitig mechanisch halten –
+  z. B. Blütenblätter, die spiralförmig übereinandergreifen (Twist-Verschluss wie bei
+  einer Faltschachtel): geschlossen halten sie sich ohne Kleber, ein Zug öffnet alle
+  gleichzeitig. Der Generator berechnet Überlappung und Einschnitte automatisch.
+
+### M3b – Mandala-Generator
+- Radiale Symmetrie als Editor-Modus: man zeichnet **ein** Segment (Linien, Bögen,
+  Schnitte), das Programm spiegelt/wiederholt es n-fach um das Zentrum (n = 4…32).
+- Ergebnis als Schneide-Mandala (Plotter/Laser), als Faltschnitt (wie Scherenschnitt)
+  oder als Blüten-Basis für M3.
+- Passt direkt zum Ringraster: gleiche Mathematik, gleiche Werkzeuge.
+
 ### M6 – KI-Assistent
 - **Bildgenerierung**: „Generiere eine rosa Blüte im Aquarell-Stil" → Bild landet direkt auf
   der gewählten Ebene/dem gewählten Teil.
@@ -303,6 +328,23 @@ Erzeugt automatisch aus dem Projekt:
 | Export | DXF | Lasercutter |
 | Export | STL | 3D-Druck-Rahmen/Sockel für Steckbausätze |
 
+### 10.1 Schneidplotter & Laser (Hardware-Hinweis)
+
+Für **Papier bis Fotokarton** ist ein **Schneidplotter** die beste (und sicherste) Wahl –
+Laser verkohlen Papierkanten leicht und brauchen Abluft:
+
+| Gerät | Typ | ca. Preis | Eignung |
+|---|---|---|---|
+| Silhouette Portrait 4 | Plotter A4 | ~180 € | ideal für Karten/Blüten, SVG-Import |
+| Cricut Explore 4 / Joy Xtra | Plotter | 150–250 € | sehr einfach, eigene Software |
+| Brother ScanNCut SDX | Plotter mit Scanner | ~300 € | schneidet auch ohne PC, scannt Vorlagen |
+| xTool / Sculpfun Dioden-Laser | Laser | 250–500 € | nur mit Abluft/Aufsicht; für Pappe > 1 mm interessant |
+
+Der SVG-Export des Programms kodiert Linientypen als Farben/Ebenen – genau das, was
+Plotter-Software (Silhouette Studio, Cricut Design Space, LightBurn) zum Trennen von
+„Schneiden" und „Falzen/Ritzen" erwartet. Plotter können Falzlinien mit halbem
+Anpressdruck **rillen** statt schneiden (eigene Ebene `score`).
+
 Autospeichern alle 2 Minuten in den Ordner `autosave/`, die letzten 10 Stände bleiben erhalten.
 
 ## 11. Ordnerstruktur
@@ -352,9 +394,9 @@ PapierFalt-Studio/   (Dokumente-Ordner des Nutzers)
 |---|---|---|
 | **0 – Prototyp** | 4 Vorlagen (V-Faltung, Blüte/Schultüte, Schichtkarte, Würfel), 2D-Muster, 3D-Faltvorschau mit Öffnungs-Regler, Linien zeichnen, Bild einfügen, Speichern/Laden, SVG-Export, 1:1-Druck | ✅ in `app/` enthalten |
 | **1 – Editor & MCP** | vollwertiger Formen-Editor (Bezier), Klebelaschen-Werkzeug, Anleitung-Generator mit Bildern, PDF-Export, MCP-Server, Undo/Redo | geplant |
-| **2 – KI & 3D** | Bildgenerierung, Kantenerkennung, Ebenen-Zerlegung, OBJ/STL-Import + automatische Abwicklung, Nesting, Poster-Splitting | geplant |
-| **3 – Steckbau & Rahmen** | Steckbausatz-Generator (Silhouette → Scheiben), STL-Rahmen-Export, Montage-Animationen | geplant |
-| **4 – Komfort** | Vorlagen-Marktplatz/Teilen, Tutorials, Mehrsprachigkeit, Tablet-Optimierung | Ideen |
+| **2 – KI & 3D** | Bildgenerierung, Kantenerkennung, Ebenen-Zerlegung, OBJ/STL-Import + automatische Abwicklung (vereinfachen in Dreiecke/Vierecke, Textur mit abwickeln), Nesting, Poster-Splitting, Mandala-Generator | geplant |
+| **3 – Steckbau & Mechanik** | Steckbausatz-Generator (Silhouette → Scheiben), STL-Rahmen-Export, Montage-Animationen, Mechanik-Bausteine („Clips"), ineinandergreifende Verschlüsse, Plotter-/Laser-Profile | geplant |
+| **4 – Inverse Konstruktion & Komfort** | Ziel-3D-Objekt → automatische Faltlinien mit Flachlegbarkeits-Prüfung, Vorlagen-Marktplatz/Teilen, Tutorials, Mehrsprachigkeit, Tablet-Optimierung | Ideen |
 
 ## 14. Worauf man achten muss (Stolperfallen)
 

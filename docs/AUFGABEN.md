@@ -78,6 +78,8 @@
 | P2-04 | OBJ/STL-Import + automatische Abwicklung mit Klebelaschen + Nummerierung | ⬜ |
 | P2-05 | Nesting (Teile platzsparend auf Bögen) + Poster-Splitting mit Passmarken | ⬜ |
 | P2-06 | Parametrische Gebäude (Haus, Turm, Fenster/Türen-Editor) | ⬜ |
+| P2-07 | Mandala-Generator: 1 Segment zeichnen → n-fach radial wiederholen (Konzept M3b) | ⬜ |
+| P2-08 | 3D-Import-Pipeline: Objekt vereinfachen (Dreiecke/Vierecke reduzierbar per Regler), Textur/Farben mit auf die Abwicklung übernehmen | ⬜ |
 
 ## Phase 3 – Steckbau & 3D-Druck-Rahmen
 
@@ -86,7 +88,17 @@
 | P3-01 | Steckbausatz-Generator: Silhouette → Quer-Scheiben mit Schlitzen (Materialstärke!) | ⬜ |
 | P3-02 | Steck-Reihenfolge-Animation (Teil 1 → 2 → …, Nummern eingeblendet) | ⬜ |
 | P3-03 | STL-Export: Rahmen/Sockel passend zum Modellumriss (wie gekaufte Bausätze) | ⬜ |
-| P3-04 | DXF-Export für Lasercutter | ⬜ |
+| P3-04 | DXF-Export für Lasercutter + Plotter-Profile (Schneiden/Rillen als getrennte Ebenen, Silhouette/Cricut/LightBurn getestet) | ⬜ |
+| P3-05 | Mechanik-Bausteine („Clips"): anklippbare Mechaniken (V-Faltung, Drehscheibe, Hebel) erzeugen ihre Faltlinien automatisch an gewählter Position/Winkel (Konzept M1b) | ⬜ |
+| P3-06 | Ineinandergreifende Verschlüsse: Twist-Verschluss / übergreifende Blütenblätter, Überlappung + Einschnitte automatisch berechnet | ⬜ |
+
+## Phase 4 – Inverse Konstruktion (Fernziel)
+
+| ID | Aufgabe | Status |
+|---|---|---|
+| P4-01 | Flachlegbarkeits-Prüfung als eigenständige Engine-Funktion (Voraussetzung für alles Weitere) | ⬜ |
+| P4-02 | Lösungs-Bibliothek: Origamic-Architecture-Haus, Box-Türme, Treppen als parametrische Ziel-Objekte | ⬜ |
+| P4-03 | „Zugeklappt flach → aufgeklappt 3D-Objekt": automatische Faltlinien-Generierung aus Zielgeometrie | ⬜ |
 
 ---
 
