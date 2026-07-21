@@ -37,6 +37,20 @@
     { "typ": "valley",   "punkte": [[10, 50], [50, 50], [70, 60]] }
   ],
 
+  "editor": {
+    "version": 1,
+    "objects": [
+      {
+        "id": "star-1",
+        "type": "star",
+        "lineType": "cut",
+        "points": [[40,25], [44,36], "…"],
+        "d": "M 40 25 L … Z",
+        "transform": { "x": 0, "y": 0, "rotation": 0, "scaleX": 1, "scaleY": 1 }
+      }
+    ]
+  },
+
   "bilder": [
     {
       "id": "img1",
@@ -69,6 +83,7 @@
 | `vorlage.id` | ja | eine der Vorlagen: `vfold`, `bluete`, `schichtkarte`, `wuerfel`, später mehr |
 | `vorlage.parameter` | ja | Schlüssel/Wert; unbekannte Schlüssel werden ignoriert, fehlende mit Standardwerten gefüllt |
 | `eigeneLinien[]` | nein | vom Nutzer gezeichnete Linien; `typ` ∈ `cut · mountain · valley · score · perforation`; `punkte` = Polylinie in mm |
+| `editor` | nein | frei erstellte Formen, Bezier-Pfade und Klebelaschen einschließlich Linientyp und Transformation; `lineType` ∈ `cut · mountain · valley · score · perforation · print`; Klebelaschen speichern zusätzlich Außenkontur (`cutD`) und Grundfalz (`foldD`) |
 | `bilder[]` | nein | platzierte Bilder; `quelle` ∈ `eingebettet` (Base64) oder `datei` (relativer Pfad); Bilder > 2 MB sollen als Datei verlinkt werden |
 | `anleitungNotizen` | nein | eigener Text, der an die generierte Anleitung angehängt wird |
 | `ansicht` | nein | zuletzt aktive Ansicht (nur Komfort, keine inhaltliche Bedeutung) |

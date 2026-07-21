@@ -54,10 +54,10 @@
 
 | ID | Aufgabe | Status |
 |---|---|---|
-| P1-01 | Undo/Redo für alle Editor-Aktionen | ⬜ |
-| P1-02 | Formen-Werkzeuge: Rechteck, Kreis, Stern, Herz, Bezier-Freihand | ⬜ |
-| P1-03 | Klebelaschen-Werkzeug (Lasche an beliebige Kante, Breite/Winkel parametrisch) | ⬜ |
-| P1-04 | Auswahl/Verschieben/Drehen/Skalieren mit Griffen; Ausrichten & Raster-Fang | ⬜ |
+| P1-01 | Undo/Redo für alle Editor-Aktionen | ✔️ 2026-07-21 (T-005) |
+| P1-02 | Formen-Werkzeuge: Rechteck, Kreis, Stern, Herz, Bezier-Freihand | ✔️ 2026-07-21 (T-005) |
+| P1-03 | Klebelaschen-Werkzeug (Lasche an beliebige Kante, Breite/Winkel parametrisch) | ✔️ 2026-07-21 (T-005) |
+| P1-04 | Auswahl/Verschieben/Drehen/Skalieren mit Griffen; Ausrichten & Raster-Fang | ✔️ 2026-07-21 (T-005) |
 | P1-05 | Kollisionsprüfung: Popup-Element vs. Kartenkontur bei t=0, Warnung in Statusleiste | ⬜ |
 | P1-06 | Falz-Kompensation nach Materialstärke (Konzept 5.3) | ⬜ |
 | P1-07 | PDF-Export (mehrseitig, 1:1, Anleitung angehängt) | ⬜ |
@@ -112,6 +112,8 @@
 | T-002 | 2026-07-21 | P1-11 Geometrietests | `node tests/geometrie.test.js`: 7 Tests (Kegel-Abwicklung inkl. Bogenlängen-Invariante, V-Faltungs-Formel offen/zu/Einheitsvektor, Ringraster, Schlitzbreite) | ✔️ 7/7 bestanden |
 | T-003 | 2026-07-21 | Regression nach Engine-Extraktion | `node tests/smoketest.js` (jetzt im Repo): alle 4 Vorlagen, Regler 0/50/100 %, keine Konsolenfehler | ✔️ bestanden – Verhalten unverändert |
 | T-004 | 2026-07-21 | P1-10 Vorlagen in Node | `node tests/vorlagen.test.js`: 12 Tests (Gültigkeit aller Muster, Extremwerte min/max, Teilezahlen, 7 Würfel-Laschen) + Smoke-Regression | ✔️ 12/12 bestanden, Smoke grün |
+| T-005 | 2026-07-21 | WP-02 / P1-01…P1-04 Editor-Ausbau | `node tests/editor.test.js`: Command-Stack (100 Schritte), 20× Undo/Redo, 0,5-mm-Raster, Formen, transformationsgenaue Bounds, Klebelaschen-Schnitt/Falz mit kaskadierendem Löschen und strikte PFS-Validierung/Roundtrip; `node tests/editor-ui.test.js`: 20 Aktionen im Browser, 20× Undo/Redo mit identischem .pfs-JSON, Stern + Rechtecklasche an gedrehter Form, frische Browserseite, Auswahlgriffe, Drehung, gerastertes Skalieren auch gedrehter Objekte, Escape-Abbruch, atomare Ablehnung defekter PFS-/Parameterdaten, Undo für Legacy-Linien und Bilder sowie konsistente Auswahl neuer Linien | ✔️ 8/8 Engine-Tests + Browser-Abnahmetest bestanden |
+| T-006 | 2026-07-21 | Regression nach WP-02 | `node tests/geometrie.test.js` (7/7), `node tests/vorlagen.test.js` (12/12), `node tests/smoketest.js` (alle 4 Vorlagen, Regler 0/50/100 %, keine Konsolenfehler) | ✔️ vollständig bestanden |
 
 **Offene Testfälle (bei jeder Änderung erneut prüfen):**
 - [ ] Druck aus Chrome UND Firefox: misst das Kontrollquadrat wirklich 50 mm?
@@ -153,3 +155,4 @@
 | 2026-07-18 | KI (Claude) | Projekt angelegt: Konzept, Aufgabenliste, MCP-Spezifikation, Dateiformat-Doku, Prototyp mit 4 Vorlagen, 3D-Faltvorschau, Druck & Export. Smoke-Test T-001 bestanden. |
 | 2026-07-21 | KI (Claude, Orchestrator) | Konzept erweitert (Mechanik-Bausteine, inverse Konstruktion, Mandala, Plotter/Laser). AGENTS.md + docs/ARBEITSPAKETE.md angelegt: 12 Arbeitspakete mit Abnahmekriterien für Codex/GPT als Implementierer. Nächster Schritt: WP-01. |
 | 2026-07-21 | KI (Claude, Orchestrator) | WP-01 begonnen: `app/js/engine/geometry.js` (reine Funktionen, Browser+Node), `tests/geometrie.test.js` (7/7 ✓) und `tests/smoketest.js` (✓) angelegt; templates.js/fold3d.js nutzen jetzt die Engine. Offen in WP-01: restliche Muster-/Kinematik-Extraktion durch Codex. |
+| 2026-07-21 | KI (Hermes/Codex, Implementierer) | WP-02 abgeschlossen: Editor-Engine mit Command-Stack (≥100), Undo/Redo, 0,5-mm-Rasterfang, Rechteck/Kreis/Stern/Herz/Vieleck/Bezier, frei wählbaren Linientypen, Auswahlgriffen für Verschieben/Drehen/Skalieren und parametrischen Klebelaschen. Editor-Objekte werden in `.pfs` gespeichert/geladen; T-005 und Regression T-006 bestanden. |
