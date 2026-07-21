@@ -136,7 +136,7 @@ const bluete = {
   ],
   pattern(p) {
     const n = p.blattanzahl, L = p.blattlaenge, r = p.ringradius;
-    const w = Math.min(p.blattbreite, 2 * r * Math.sin(Math.PI / n) * 0.98);
+    const w = Math.min(p.blattbreite, EngineGeometry.maxBlattbreite(r, n));
     const els = [];
     const m = 8, R = r + L;
     const C = [m + R, m + R + 8];
@@ -171,8 +171,9 @@ const bluete = {
     if (p.kegelhoehe > 0) {
       teile = 2;
       const hK = p.kegelhoehe;
-      const s = Math.hypot(hK, r);                // Mantellinie
-      const omega = (2 * Math.PI * r) / s / D2R;  // Sektorwinkel in Grad
+      const abw = EngineGeometry.kegelAbwicklung(r, hK);
+      const s = abw.mantellinie;
+      const omega = abw.sektorwinkelDeg;
       const om2 = Math.min(omega / 2, 170);
       const xExt = omega >= 180 ? s : s * Math.sin(om2 * D2R);
       const C2 = [width + 12 + xExt + 14, m + 14];

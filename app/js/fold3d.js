@@ -75,8 +75,8 @@ const BUILDERS = {
       const dR = [Math.sin(th2), 0, Math.cos(th2)];
       const uR = [Math.sin(beta) * dR[0], Math.cos(beta), Math.sin(beta) * dR[2]];
       const uL = [-uR[0], uR[1], uR[2]];
-      const k = Math.tan(beta) * Math.cos(th2);
-      const mv = [0, (1 - k * k) / (1 + k * k), 2 * k / (1 + k * k)];
+      const mf = EngineGeometry.vfoldMittelfalz(beta, theta);
+      const mv = [0, mf.y, mf.z];
       const P0 = [0, y0, 0];
       const A = (v, s, w, s2) => [P0[0] + v[0] * s + (w ? w[0] * s2 : 0),
                                   P0[1] + v[1] * s + (w ? w[1] * s2 : 0),
@@ -93,7 +93,7 @@ const BUILDERS = {
   // ---- Blüte / Schultüte (Ringraster) --------------------------
   bluete(root, p) {
     const n = p.blattanzahl, L = p.blattlaenge, r = p.ringradius;
-    const w = Math.min(p.blattbreite, 2 * r * Math.sin(Math.PI / n) * 0.98);
+    const w = Math.min(p.blattbreite, EngineGeometry.maxBlattbreite(r, n));
     const maxAng = p.oeffnungswinkel * D2R;
 
     // Ring (Kranz-Basis)

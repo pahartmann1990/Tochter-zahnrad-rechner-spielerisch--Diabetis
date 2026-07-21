@@ -63,8 +63,8 @@
 | P1-07 | PDF-Export (mehrseitig, 1:1, Anleitung angehängt) | ⬜ |
 | P1-08 | Anleitung-Generator mit 3D-Schrittbildern (Montage-Reihenfolge-Modus) | ⬜ |
 | P1-09 | MCP-Server (Node.js) gemäß MCP-SCHNITTSTELLE.md, Tools: projekt_neu, vorlage_anwenden, parameter_setzen, vorschau_screenshot, export | ⬜ |
-| P1-10 | Kern-Bibliothek aus app/js in engine/ extrahieren (UI-frei, testbar) | ⬜ |
-| P1-11 | Automatische Tests für Geometrie (Kegel-Abwicklung, V-Faltung-Formel, Schlitzbreite) | ⬜ |
+| P1-10 | Kern-Bibliothek aus app/js in engine/ extrahieren (UI-frei, testbar) | 🔨 begonnen 2026-07-21: `engine/geometry.js` (Kegel, V-Faltung, Ringraster, Schlitz) extrahiert und in templates.js/fold3d.js eingebunden; Rest (Muster-Generatoren, Kinematik) folgt |
+| P1-11 | Automatische Tests für Geometrie (Kegel-Abwicklung, V-Faltung-Formel, Schlitzbreite) | ✔️ 2026-07-21 (T-002); Smoke-Test jetzt im Repo unter tests/ (T-003) |
 | P1-12 | Pull-Tab-Mechanik als Vorlage (Zuglasche bewegt Element) | ⬜ |
 | P1-13 | Zugband-Mechanik für Schultüten-Blüte (Band ziehen → Blätter öffnen) | ⬜ |
 
@@ -109,6 +109,8 @@
 | Nr. | Datum | Aufgabe | Wie getestet | Ergebnis |
 |---|---|---|---|---|
 | T-001 | 2026-07-18 | P0-15 Smoke-Test | Headless-Browser (Playwright/Chromium): index.html geladen, alle 4 Vorlagen durchgeschaltet, Öffnungs-Regler bewegt, Konsole auf Fehler geprüft, Screenshot kontrolliert | ✔️ bestanden – keine Konsolenfehler, 2D+3D rendern |
+| T-002 | 2026-07-21 | P1-11 Geometrietests | `node tests/geometrie.test.js`: 7 Tests (Kegel-Abwicklung inkl. Bogenlängen-Invariante, V-Faltungs-Formel offen/zu/Einheitsvektor, Ringraster, Schlitzbreite) | ✔️ 7/7 bestanden |
+| T-003 | 2026-07-21 | Regression nach Engine-Extraktion | `node tests/smoketest.js` (jetzt im Repo): alle 4 Vorlagen, Regler 0/50/100 %, keine Konsolenfehler | ✔️ bestanden – Verhalten unverändert |
 
 **Offene Testfälle (bei jeder Änderung erneut prüfen):**
 - [ ] Druck aus Chrome UND Firefox: misst das Kontrollquadrat wirklich 50 mm?
@@ -149,3 +151,4 @@
 |---|---|---|
 | 2026-07-18 | KI (Claude) | Projekt angelegt: Konzept, Aufgabenliste, MCP-Spezifikation, Dateiformat-Doku, Prototyp mit 4 Vorlagen, 3D-Faltvorschau, Druck & Export. Smoke-Test T-001 bestanden. |
 | 2026-07-21 | KI (Claude, Orchestrator) | Konzept erweitert (Mechanik-Bausteine, inverse Konstruktion, Mandala, Plotter/Laser). AGENTS.md + docs/ARBEITSPAKETE.md angelegt: 12 Arbeitspakete mit Abnahmekriterien für Codex/GPT als Implementierer. Nächster Schritt: WP-01. |
+| 2026-07-21 | KI (Claude, Orchestrator) | WP-01 begonnen: `app/js/engine/geometry.js` (reine Funktionen, Browser+Node), `tests/geometrie.test.js` (7/7 ✓) und `tests/smoketest.js` (✓) angelegt; templates.js/fold3d.js nutzen jetzt die Engine. Offen in WP-01: restliche Muster-/Kinematik-Extraktion durch Codex. |

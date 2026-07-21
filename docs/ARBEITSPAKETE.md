@@ -30,9 +30,12 @@ Kernlogik aus `app/js/templates.js`/`fold3d.js` nach `app/js/engine/` verschiebe
 `tests/` anlegen: Node-Geometrietests + Playwright-Smoke-Test (aus T-001).
 
 **Abnahme:**
-- `node tests/geometrie.test.js` prüft: Kegelsektor-Winkel (r=35, h=120 → Ω≈100,6°),
-  V-Faltungs-Formel (t=1 → Element flach), Blattbreiten-Begrenzung am Ring.
-- Smoke-Test läuft grün; App verhält sich exakt wie vorher.
+- `node tests/geometrie.test.js` prüft: Kegelsektor-Winkel (r=35, h=120 → Ω≈100,8°),
+  V-Faltungs-Formel (t=1 → Element flach), Blattbreiten-Begrenzung am Ring. ✅ vorhanden
+- Smoke-Test läuft grün; App verhält sich exakt wie vorher. ✅ `tests/smoketest.js`
+- **Reststand für Codex:** Muster-Generatoren aus `templates.js` und die
+  Scharnier-Kinematik aus `fold3d.js` ebenfalls nach `engine/` ziehen
+  (geometry.js ist das Vorbild: reine Funktionen, Browser + Node).
 
 ## WP-02 – Editor-Ausbau: Undo/Redo, Auswahl, Formen, Klebelaschen
 **Abhängig von:** WP-01 · **deckt ab:** P1-01…P1-04
