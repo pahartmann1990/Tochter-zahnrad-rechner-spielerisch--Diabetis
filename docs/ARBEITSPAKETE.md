@@ -22,20 +22,22 @@ Das Programm ist fertig, wenn ein Nutzer ohne Handbuch:
 
 ---
 
-## WP-01 – Fundament: Engine-Extraktion + Testinfrastruktur
-**Abhängig von:** – (zuerst!) · **deckt ab:** P1-10, P1-11
+## WP-01 – Fundament: Engine-Extraktion + Testinfrastruktur ✅ ERLEDIGT (2026-07-21)
+**Abhängig von:** – (zuerst!) · **deckt ab:** P1-10, P1-11 · **Codex startet bei WP-02**
 
 Kernlogik aus `app/js/templates.js`/`fold3d.js` nach `app/js/engine/` verschieben
 (geometry.js, kinematics.js, unfold.js, project.js). Reine Funktionen, kein DOM.
 `tests/` anlegen: Node-Geometrietests + Playwright-Smoke-Test (aus T-001).
 
 **Abnahme:**
-- `node tests/geometrie.test.js` prüft: Kegelsektor-Winkel (r=35, h=120 → Ω≈100,8°),
-  V-Faltungs-Formel (t=1 → Element flach), Blattbreiten-Begrenzung am Ring. ✅ vorhanden
-- Smoke-Test läuft grün; App verhält sich exakt wie vorher. ✅ `tests/smoketest.js`
-- **Reststand für Codex:** Muster-Generatoren aus `templates.js` und die
-  Scharnier-Kinematik aus `fold3d.js` ebenfalls nach `engine/` ziehen
-  (geometry.js ist das Vorbild: reine Funktionen, Browser + Node).
+- ✅ `node tests/geometrie.test.js` – 7 Tests (Kegelsektor r=35/h=120 → Ω≈100,8°,
+  V-Faltungs-Formel offen/zu/Einheitsvektor, Ringraster, Schlitzbreite)
+- ✅ `node tests/vorlagen.test.js` – 12 Tests (alle Muster-Generatoren in Node,
+  Extremwerte, Teilezahlen, 7 Würfel-Laschen)
+- ✅ `node tests/smoketest.js` – App verhält sich exakt wie vorher
+- Struktur: `engine/geometry.js` (Faltmathematik) + `engine/patterns.js`
+  (Muster-Generatoren); nur die THREE-Mesh-Erzeugung bleibt bewusst in `fold3d.js`.
+  Neue Kernlogik immer nach diesem Vorbild in `engine/` anlegen.
 
 ## WP-02 – Editor-Ausbau: Undo/Redo, Auswahl, Formen, Klebelaschen
 **Abhängig von:** WP-01 · **deckt ab:** P1-01…P1-04

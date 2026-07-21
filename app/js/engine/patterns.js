@@ -1,10 +1,16 @@
 // ============================================================
-// templates.js – parametrische Vorlagen: 2D-Schnittmuster + Anleitung
+// engine/patterns.js – parametrische Vorlagen: 2D-Schnittmuster + Anleitung
 // Alle Maße in Millimetern. Koordinaten: x nach rechts, y nach unten.
-// Diese Generatoren sind reine Funktionen – sie stehen später auch
-// hinter den MCP-Tools (siehe docs/MCP-SCHNITTSTELLE.md).
-// Klassisches Skript (kein Modul), damit die App per file:// läuft.
+// Reine Funktionen ohne DOM – laufen im Browser (klassisches Skript)
+// UND in Node (module.exports). Sie stehen später auch hinter den
+// MCP-Tools (siehe docs/MCP-SCHNITTSTELLE.md).
 // ============================================================
+
+// In Node die Geometrie-Engine laden; im Browser kommt sie als
+// globales EngineGeometry aus engine/geometry.js (Ladereihenfolge!).
+const EG = (typeof module !== 'undefined' && typeof EngineGeometry === 'undefined')
+  ? require('./geometry.js')
+  : EngineGeometry;
 
 const D2R = Math.PI / 180;
 
@@ -136,7 +142,7 @@ const bluete = {
   ],
   pattern(p) {
     const n = p.blattanzahl, L = p.blattlaenge, r = p.ringradius;
-    const w = Math.min(p.blattbreite, EngineGeometry.maxBlattbreite(r, n));
+    const w = Math.min(p.blattbreite, EG.maxBlattbreite(r, n));
     const els = [];
     const m = 8, R = r + L;
     const C = [m + R, m + R + 8];
@@ -171,7 +177,7 @@ const bluete = {
     if (p.kegelhoehe > 0) {
       teile = 2;
       const hK = p.kegelhoehe;
-      const abw = EngineGeometry.kegelAbwicklung(r, hK);
+      const abw = EG.kegelAbwicklung(r, hK);
       const s = abw.mantellinie;
       const omega = abw.sektorwinkelDeg;
       const om2 = Math.min(omega / 2, 170);
@@ -335,3 +341,5 @@ function defaultParams(id) {
   for (const p of TEMPLATES[id].params) out[p.key] = p.def;
   return out;
 }
+
+if (typeof module !== 'undefined') module.exports = { TEMPLATES, defaultParams };

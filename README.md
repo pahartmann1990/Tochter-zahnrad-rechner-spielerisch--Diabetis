@@ -44,8 +44,10 @@ Der Prototyp ist eine Web-App – **keine Installation nötig**:
     ├── css/style.css
     ├── vendor/                ← Three.js lokal (App läuft offline)
     └── js/
+        ├── engine/            ← Kern-Bibliothek (reine Funktionen, Browser + Node)
+        │   ├── geometry.js    ← Faltmathematik (Kegel, V-Faltung, Ringraster, Schlitze)
+        │   └── patterns.js    ← parametrische Vorlagen + 2D-Schnittmuster-Generator
         ├── app.js             ← Hauptlogik, UI, Speichern/Laden, Export, Druck
-        ├── templates.js       ← parametrische Vorlagen + 2D-Schnittmuster-Generator
         └── fold3d.js          ← 3D-Falt-Simulation (Three.js, Scharnier-Kinematik)
 ```
 
