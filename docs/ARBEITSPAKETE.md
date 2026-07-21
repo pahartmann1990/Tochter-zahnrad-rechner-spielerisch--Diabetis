@@ -39,7 +39,7 @@ Kernlogik aus `app/js/templates.js`/`fold3d.js` nach `app/js/engine/` verschiebe
   (Muster-Generatoren); nur die THREE-Mesh-Erzeugung bleibt bewusst in `fold3d.js`.
   Neue Kernlogik immer nach diesem Vorbild in `engine/` anlegen.
 
-## WP-02 – Editor-Ausbau: Undo/Redo, Auswahl, Formen, Klebelaschen
+## WP-02 – Editor-Ausbau: Undo/Redo, Auswahl, Formen, Klebelaschen ✅ ERLEDIGT (2026-07-21)
 **Abhängig von:** WP-01 · **deckt ab:** P1-01…P1-04
 
 Undo/Redo (Command-Stack, mind. 100 Schritte, Strg+Z/Y). Auswahl mit Griffen

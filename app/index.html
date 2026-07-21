@@ -13,6 +13,8 @@
     <button id="btn-neu" title="Neues Projekt">🗋 Neu</button>
     <button id="btn-laden" title="Projekt öffnen (.pfs)">📂 Öffnen</button>
     <button id="btn-speichern" title="Projekt speichern (.pfs)">💾 Speichern</button>
+    <button id="btn-undo" title="Rückgängig (Strg+Z)" disabled>↶ Rückgängig</button>
+    <button id="btn-redo" title="Wiederholen (Strg+Y)" disabled>↷ Wiederholen</button>
     <span class="sep"></span>
     <button id="btn-svg" title="Schnittmuster als SVG exportieren">⬇ SVG</button>
     <button id="btn-drucken" title="Schnittmuster in Originalgröße drucken">🖨 Drucken</button>
@@ -76,15 +78,44 @@
         <input type="number" id="mat-gramm" min="60" max="600" step="10" value="220">
       </label>
     </div>
-    <h2>Eigene Linien</h2>
+    <h2>Editor</h2>
     <div id="tool-panel">
       <button class="toolbtn" data-tool="select">🖱 Auswahl</button>
       <button class="toolbtn" data-tool="cut">✂ Schnitt</button>
       <button class="toolbtn" data-tool="mountain">🔺 Berg</button>
       <button class="toolbtn" data-tool="valley">🔻 Tal</button>
+      <button class="toolbtn" data-tool="rectangle">▭ Rechteck</button>
+      <button class="toolbtn" data-tool="ellipse">○ Kreis/Ellipse</button>
+      <button class="toolbtn" data-tool="star">★ Stern</button>
+      <button class="toolbtn" data-tool="heart">♥ Herz</button>
+      <button class="toolbtn" data-tool="polygon">⬡ Vieleck</button>
+      <button class="toolbtn" data-tool="bezier">〰 Bezier-Freihand</button>
+      <button class="toolbtn" data-tool="glue">▱ Klebelasche</button>
       <button id="btn-linien-leeren" title="Alle eigenen Linien löschen">🧹 Leeren</button>
-      <p class="hint">Linien-Werkzeug wählen, dann 2 Punkte auf dem Muster anklicken.
-      <kbd>Esc</kbd> bricht ab.</p>
+      <label class="editor-field">Linientyp
+        <select id="editor-linetype">
+          <option value="cut">Schnittlinie</option>
+          <option value="mountain">Bergfalte</option>
+          <option value="valley">Talfalte</option>
+          <option value="score">Rilllinie</option>
+          <option value="print">Drucklinie</option>
+        </select>
+      </label>
+      <div id="editor-eigenschaften" hidden>
+        <strong id="editor-auswahl-name">Auswahl</strong>
+        <label>Drehung (°) <input id="editor-rotation" type="number" step="1" value="0"></label>
+        <label>Skalierung X <input id="editor-scale-x" type="number" min="0.1" step="0.1" value="1"></label>
+        <label>Skalierung Y <input id="editor-scale-y" type="number" min="0.1" step="0.1" value="1"></label>
+        <button id="btn-editor-loeschen">🗑 Auswahl löschen</button>
+      </div>
+      <div id="glue-eigenschaften">
+        <label>Laschenbreite (mm) <input id="glue-width" type="number" min="0.5" step="0.5" value="8"></label>
+        <label>Einzug (mm) <input id="glue-inset" type="number" min="0" step="0.5" value="1"></label>
+        <label>Seitenwinkel (°) <input id="glue-angle" type="number" min="20" max="89" step="1" value="70"></label>
+      </div>
+      <p class="hint">Formen durch Ziehen zeichnen. Auswahl: ziehen = verschieben; Eckgriff = skalieren;
+      Rundgriff = drehen. Alles rastet auf 0,5 mm ein. Für eine Klebelasche erst eine Form,
+      dann „Klebelasche“ und die gewünschte Kante anklicken. <kbd>Esc</kbd> bricht ab.</p>
     </div>
     <h2>Bild</h2>
     <div id="bild-panel">
@@ -112,6 +143,7 @@
 <script src="vendor/OrbitControls.js"></script>
 <script src="js/engine/geometry.js"></script>
 <script src="js/engine/patterns.js"></script>
+<script src="js/engine/editor.js"></script>
 <script src="js/fold3d.js"></script>
 <script src="js/app.js"></script>
 </body>
