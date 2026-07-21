@@ -28,6 +28,7 @@ const state = {
   history: PfsEditor.createHistory(100),
   selectedObject: null,
   images: [],             // {id, daten, x, y, breite, hoehe, ratio}
+  projectSource: null,    // vollständige geladene PFS-Basis für Vorwärtskompatibilität
   t: 0.75,
   tool: 'select',
   selectedImage: null,
@@ -580,6 +581,7 @@ function buildTemplateList() {
     if (id === state.template) b.classList.add('aktiv');
     b.addEventListener('click', () => {
       state.template = id;
+      state.projectSource = null;
       state.erstellt = new Date().toISOString();
       state.params = defaultParams(id);
       state.userLines = [];
@@ -803,17 +805,22 @@ function download(name, inhalt, mime) {
 }
 
 function currentProjectData() {
+  const source = state.projectSource ? JSON.parse(JSON.stringify(state.projectSource)) : {};
+  const sourceImages = Array.isArray(source.bilder) ? source.bilder : [];
   return {
+    ...source,
     format: 'pfs', version: 1,
     name: TEMPLATES[state.template].name,
     erstellt: state.erstellt || (state.erstellt = new Date().toISOString()),
-    material: { ...state.material },
-    vorlage: { id: state.template, parameter: { ...state.params } },
+    material: { ...(source.material || {}), ...state.material },
+    vorlage: { ...(source.vorlage || {}), id: state.template,
+      parameter: { ...(source.vorlage?.parameter || {}), ...state.params } },
     eigeneLinien: state.userLines,
     editor: PfsEditor.serializeDocument(state.editor),
-    bilder: state.images.map(i => ({ id: i.id, quelle: 'eingebettet', daten: i.daten,
+    bilder: state.images.map(i => ({ ...(sourceImages.find(item => item.id === i.id) || {}),
+      id: i.id, quelle: 'eingebettet', daten: i.daten,
       x: i.x, y: i.y, breite: i.breite, hoehe: i.hoehe })),
-    ansicht: { oeffnung: state.t }
+    ansicht: { ...(source.ansicht || {}), oeffnung: state.t }
   };
 }
 
@@ -830,6 +837,11 @@ $('pfs-input').addEventListener('change', (e) => {
       const p = JSON.parse(txt);
       if (p.format !== 'pfs') throw new Error('kein .pfs');
       if (!TEMPLATES[p.vorlage?.id]) throw new Error('unbekannte Vorlage');
+      if (p.material !== undefined && (!p.material || typeof p.material !== 'object' || Array.isArray(p.material))) {
+        throw new Error('Materialdaten sind ungültig');
+      }
+      if (p.eigeneLinien !== undefined && !Array.isArray(p.eigeneLinien)) throw new Error('Eigene Linien sind ungültig');
+      if (p.bilder !== undefined && !Array.isArray(p.bilder)) throw new Error('Bilddaten sind ungültig');
       const rawParams = p.vorlage.parameter ?? {};
       if (!rawParams || typeof rawParams !== 'object' || Array.isArray(rawParams)) throw new Error('Vorlagenparameter sind ungültig');
       const validatedParams = defaultParams(p.vorlage.id);
@@ -844,6 +856,7 @@ $('pfs-input').addEventListener('change', (e) => {
       // Zuerst vollständig validieren und vorbereiten. Der aktive Zustand wird erst
       // danach atomar ersetzt, damit ein Ladefehler das offene Projekt nicht beschädigt.
       const loaded = {
+        source: JSON.parse(JSON.stringify(p)),
         template: p.vorlage.id,
         erstellt: typeof p.erstellt === 'string' ? p.erstellt : new Date().toISOString(),
         params: validatedParams,
@@ -851,23 +864,28 @@ $('pfs-input').addEventListener('change', (e) => {
         userLines: Array.isArray(p.eigeneLinien) ? JSON.parse(JSON.stringify(p.eigeneLinien)) : [],
         editor: PfsEditor.deserializeDocument(p.editor),
         images: (Array.isArray(p.bilder) ? p.bilder : []).map(b => {
-          if (!b || typeof b.id !== 'string' || typeof b.daten !== 'string' ||
+          if (!b || typeof b.id !== 'string' || !b.id || (b.quelle !== undefined && b.quelle !== 'eingebettet') ||
+              typeof b.daten !== 'string' ||
+              !/^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/]+={0,2}$/i.test(b.daten) ||
               ![b.x, b.y, b.breite, b.hoehe].every(Number.isFinite) || b.breite <= 0 || b.hoehe <= 0) {
             throw new Error('Bilddaten sind ungültig');
           }
           return { id: b.id, daten: b.daten, x: b.x, y: b.y, breite: b.breite,
             hoehe: b.hoehe, ratio: b.hoehe / b.breite };
         }),
-        t: Math.min(1, Math.max(0, Number(p.ansicht?.oeffnung ?? 0.75)))
+        t: p.ansicht?.oeffnung ?? 0.75
       };
-      if (!Number.isFinite(loaded.material.staerke_mm) || !Number.isFinite(loaded.material.grammatur) || !Number.isFinite(loaded.t)) {
+      if (!Number.isFinite(loaded.material.staerke_mm) || loaded.material.staerke_mm < 0.05 || loaded.material.staerke_mm > 3 ||
+          !Number.isFinite(loaded.material.grammatur) || loaded.material.grammatur < 60 || loaded.material.grammatur > 600 ||
+          !Number.isFinite(loaded.t) || loaded.t < 0 || loaded.t > 1) {
         throw new Error('Material- oder Ansichtsdaten sind ungültig');
       }
-      if (!loaded.userLines.every(line => line && LINE_STYLE[line.typ] && Array.isArray(line.punkte) &&
+      if (!loaded.userLines.every(line => line && LINE_STYLE[line.typ] && Array.isArray(line.punkte) && line.punkte.length >= 2 &&
           line.punkte.every(point => Array.isArray(point) && point.length >= 2 && point.every(Number.isFinite)))) {
         throw new Error('Eigene Linien sind ungültig');
       }
       state.template = loaded.template;
+      state.projectSource = loaded.source;
       state.erstellt = loaded.erstellt;
       state.params = loaded.params;
       state.material = loaded.material;
@@ -888,6 +906,7 @@ $('pfs-input').addEventListener('change', (e) => {
 });
 
 $('btn-neu').addEventListener('click', () => {
+  state.projectSource = null;
   state.erstellt = new Date().toISOString();
   state.params = defaultParams(state.template);
   state.userLines = [];

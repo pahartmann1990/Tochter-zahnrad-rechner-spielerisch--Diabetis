@@ -99,6 +99,9 @@ test('PFS-Laden weist beschädigte Editorobjekte kontrolliert zurück', () => {
   const tab = Editor.createGlueTab(rect, 0, { width: 4, inset: 1, angle: 70 });
   tab.edgeIndex = 99;
   assert.throws(() => Editor.deserializeDocument({ version: 1, objects: [rect, tab] }), /Kante/i);
+  const invalidTab = Editor.createGlueTab(rect, 0, { width: 4, inset: 1, angle: 70 });
+  invalidTab.params = { width: -100, inset: -3, angle: 999 };
+  assert.throws(() => Editor.deserializeDocument({ version: 1, objects: [rect, invalidTab] }), /Klebelasche/i);
 });
 
 test('PFS-Roundtrip erhält Stern, Rechtecklasche und Transformationen', () => {

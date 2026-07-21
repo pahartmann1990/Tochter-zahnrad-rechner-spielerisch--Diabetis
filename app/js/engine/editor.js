@@ -48,6 +48,8 @@
       }
       if (object.type === 'glueTab' && (typeof object.parentId !== 'string' ||
           !object.params || !['width', 'inset', 'angle'].every(key => Number.isFinite(object.params[key])) ||
+          object.params.width < 0.5 || object.params.inset < 0 ||
+          object.params.angle < 20 || object.params.angle > 89 ||
           !Number.isInteger(object.edgeIndex) || object.edgeIndex < 0 ||
           typeof object.cutD !== 'string' || !object.cutD.startsWith('M ') ||
           typeof object.foldD !== 'string' || !object.foldD.startsWith('M '))) {
@@ -65,6 +67,10 @@
       const parent = document.objects.find(item => item.id === object.parentId);
       if (!parent || parent.type === 'glueTab' || object.edgeIndex >= parent.points.length) {
         throw new Error('Klebelaschen-Kante ist ungültig');
+      }
+      const a = parent.points[object.edgeIndex], b = parent.points[(object.edgeIndex + 1) % parent.points.length];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) <= object.params.inset * 2) {
+        throw new Error('Klebelaschen-Einzug ist ungültig');
       }
     }
     return document;

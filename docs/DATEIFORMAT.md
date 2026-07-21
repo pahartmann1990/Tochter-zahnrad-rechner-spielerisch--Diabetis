@@ -84,7 +84,7 @@
 | `vorlage.parameter` | ja | Schlüssel/Wert; unbekannte Schlüssel werden ignoriert, fehlende mit Standardwerten gefüllt |
 | `eigeneLinien[]` | nein | vom Nutzer gezeichnete Linien; `typ` ∈ `cut · mountain · valley · score · perforation`; `punkte` = Polylinie in mm |
 | `editor` | nein | frei erstellte Formen, Bezier-Pfade und Klebelaschen einschließlich Linientyp und Transformation; `lineType` ∈ `cut · mountain · valley · score · perforation · print`; Klebelaschen speichern zusätzlich Außenkontur (`cutD`) und Grundfalz (`foldD`) |
-| `bilder[]` | nein | platzierte Bilder; `quelle` ∈ `eingebettet` (Base64) oder `datei` (relativer Pfad); Bilder > 2 MB sollen als Datei verlinkt werden |
+| `bilder[]` | nein | platzierte Bilder; im Browser-Prototyp ausschließlich `quelle: eingebettet` mit `data:image/...;base64` für PNG, JPEG, GIF oder WebP. Externe URLs und relative Dateipfade werden beim Laden aus Sicherheitsgründen abgelehnt. |
 | `anleitungNotizen` | nein | eigener Text, der an die generierte Anleitung angehängt wird |
 | `ansicht` | nein | zuletzt aktive Ansicht (nur Komfort, keine inhaltliche Bedeutung) |
 
@@ -96,6 +96,9 @@
 3. Koordinatensystem 2D: Ursprung links oben, x nach rechts, y nach unten (wie SVG).
 4. `.pfs.json` als Doppel-Endung ist erlaubt (praktisch für Editoren); das Programm
    akzeptiert `.pfs` und `.pfs.json`.
+5. **Keine automatischen Netzwerkzugriffe:** Bilddaten aus nicht vertrauenswürdigen Projekten
+   dürfen keine HTTP-/HTTPS- oder Dateiverweise enthalten; erlaubt sind nur unterstützte,
+   eingebettete Bild-Daten-URLs.
 
 ## Export-Formate (Abbildung aus .pfs)
 

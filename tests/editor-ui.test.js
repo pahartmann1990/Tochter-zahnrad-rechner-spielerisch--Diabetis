@@ -55,6 +55,10 @@ const { chromium } = require('playwright');
   assert.equal(await page.locator(`[data-editor-id="${tabId}"][data-linetype=score]`).count(), 1);
 
   const project = await page.evaluate(() => currentProjectData());
+  project.zukunft = { keep: true };
+  project.material.zukunft = 'behalten';
+  project.vorlage.zukunft = { schema: 2 };
+  project.vorlage.parameter.zukunft = 42;
   const temp = path.join(os.tmpdir(), `wp02-${Date.now()}.pfs.json`);
   fs.writeFileSync(temp, JSON.stringify(project, null, 2));
   await page.locator('#btn-neu').click();
@@ -123,9 +127,9 @@ const { chromium } = require('playwright');
   invalid.editor.objects = [{ id: 'defekt', type: 'rectangle', lineType: 'cut', points: [], d: '' }];
   const invalidPath = path.join(os.tmpdir(), `wp02-invalid-${Date.now()}.pfs.json`);
   fs.writeFileSync(invalidPath, JSON.stringify(invalid));
-  page.once('dialog', dialog => dialog.dismiss());
+  const invalidDialog = page.waitForEvent('dialog');
   await page.locator('#pfs-input').setInputFiles(invalidPath);
-  await page.waitForTimeout(100);
+  await (await invalidDialog).dismiss();
   assert.equal(await page.evaluate(() => JSON.stringify(currentProjectData())), beforeInvalidLoad);
   fs.unlinkSync(invalidPath);
   console.log('  ✔ Fehlerhaftes PFS wird atomar abgelehnt und verändert das offene Projekt nicht');
@@ -139,6 +143,33 @@ const { chromium } = require('playwright');
   await (await parameterDialog).dismiss();
   assert.equal(await page.evaluate(() => JSON.stringify(currentProjectData())), beforeInvalidLoad);
   fs.unlinkSync(invalidParamsPath);
+
+  const invalidExternalImage = JSON.parse(beforeInvalidLoad);
+  invalidExternalImage.bilder = [{ id: 'remote', daten: 'http://127.0.0.1:65534/tracker.png',
+    x: 1, y: 1, breite: 10, hoehe: 10 }];
+  const invalidExternalPath = path.join(os.tmpdir(), `wp02-invalid-external-${Date.now()}.pfs.json`);
+  fs.writeFileSync(invalidExternalPath, JSON.stringify(invalidExternalImage));
+  const outbound = [];
+  const requestListener = request => { if (request.url().includes('tracker.png')) outbound.push(request.url()); };
+  page.on('request', requestListener);
+  const imageDialog = page.waitForEvent('dialog');
+  await page.locator('#pfs-input').setInputFiles(invalidExternalPath);
+  await (await imageDialog).dismiss();
+  page.off('request', requestListener);
+  assert.deepEqual(outbound, []);
+  assert.equal(await page.evaluate(() => JSON.stringify(currentProjectData())), beforeInvalidLoad);
+  fs.unlinkSync(invalidExternalPath);
+
+  const invalidSemantic = JSON.parse(beforeInvalidLoad);
+  invalidSemantic.material.staerke_mm = -1;
+  invalidSemantic.eigeneLinien = [{ typ: 'cut', punkte: [] }];
+  const invalidSemanticPath = path.join(os.tmpdir(), `wp02-invalid-semantic-${Date.now()}.pfs.json`);
+  fs.writeFileSync(invalidSemanticPath, JSON.stringify(invalidSemantic));
+  const semanticDialog = page.waitForEvent('dialog');
+  await page.locator('#pfs-input').setInputFiles(invalidSemanticPath);
+  await (await semanticDialog).dismiss();
+  assert.equal(await page.evaluate(() => JSON.stringify(currentProjectData())), beforeInvalidLoad);
+  fs.unlinkSync(invalidSemanticPath);
 
   const legacyPage = await browser.newPage({ viewport: { width: 1500, height: 900 } });
   await legacyPage.goto('file://' + path.resolve(__dirname, '../app/index.html'));
