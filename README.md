@@ -53,6 +53,8 @@ Der Prototyp ist eine Web-App – **keine Installation nötig**:
 
 | Dokument | Inhalt |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Arbeitsanweisung für Programmier-KIs (Codex/GPT liest sie automatisch): Rollen, Regeln, Testen |
+| [docs/ARBEITSPAKETE.md](docs/ARBEITSPAKETE.md) | Der Bauplan zum fertigen Programm: 12 Arbeitspakete mit Abnahmekriterien + Definition of Done |
 | [docs/KONZEPT.md](docs/KONZEPT.md) | Vision, alle Module, Menüstruktur, Falt-Engine, Vorschau, Material, Druck, KI, Roadmap, Stolperfallen |
 | [docs/AUFGABEN.md](docs/AUFGABEN.md) | Lebende Aufgabenliste für Mensch **und** Programmier-KI mit Status-Tracking |
 | [docs/MCP-SCHNITTSTELLE.md](docs/MCP-SCHNITTSTELLE.md) | MCP-Server-Design: Tools, Parameter, Beispiel-Dialoge |

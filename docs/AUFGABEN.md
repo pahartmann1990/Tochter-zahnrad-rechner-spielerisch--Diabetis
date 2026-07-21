@@ -148,3 +148,4 @@
 | Datum | Wer | Was |
 |---|---|---|
 | 2026-07-18 | KI (Claude) | Projekt angelegt: Konzept, Aufgabenliste, MCP-Spezifikation, Dateiformat-Doku, Prototyp mit 4 Vorlagen, 3D-Faltvorschau, Druck & Export. Smoke-Test T-001 bestanden. |
+| 2026-07-21 | KI (Claude, Orchestrator) | Konzept erweitert (Mechanik-Bausteine, inverse Konstruktion, Mandala, Plotter/Laser). AGENTS.md + docs/ARBEITSPAKETE.md angelegt: 12 Arbeitspakete mit Abnahmekriterien für Codex/GPT als Implementierer. Nächster Schritt: WP-01. |
