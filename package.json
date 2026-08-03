@@ -1,0 +1,15 @@
+{
+  "name": "papierfalt-studio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PapierFalt-Studio – Testtooling (die App selbst laeuft ohne Build per Doppelklick auf app/index.html).",
+  "scripts": {
+    "test": "node tests/geometrie.test.js && node tests/vorlagen.test.js && node tests/smoketest.js",
+    "test:geometrie": "node tests/geometrie.test.js",
+    "test:vorlagen": "node tests/vorlagen.test.js",
+    "test:smoke": "node tests/smoketest.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

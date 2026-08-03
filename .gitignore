@@ -1,0 +1,3 @@
+# Test-Tooling (wird per SessionStart-Hook installiert, nicht committen)
+node_modules/
+package-lock.json
